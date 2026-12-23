@@ -1,0 +1,67 @@
+/* Warna tema (mengikuti desain BookNest) */
+:root{--bg:#0b101d;--panel:#121929;--line:#232c45;--text:#eef1fb;--muted:#939cb8;--grad:linear-gradient(90deg,#5b3df5,#1596f3);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+/* Sidebar */
+aside{position:fixed;inset:0 auto 0 0;width:220px;padding:24px 16px;background:var(--panel);border-right:1px solid var(--line)}
+.logo{font-size:21px;font-weight:700;margin-bottom:32px}.logo b{color:#29a8ff}
+nav a{display:flex;gap:12px;padding:12px 14px;margin-bottom:6px;border:1px solid transparent;border-radius:10px;color:var(--text);text-decoration:none}
+nav a:hover{background:#1b2440}nav a.on{background:#1d1d4d;border-color:#3b34a0}
+main{margin-left:220px;padding:28px;max-width:1150px}
+h1{font-size:24px}h2{font-size:17px;margin:26px 0 12px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+/* Hero & kartu */
+.hero{position:relative;padding:34px 28px;border-radius:14px;background:linear-gradient(120deg,#141c55,#1e2f80)}
+.hero::after{content:"🌙";position:absolute;right:32px;top:26px;font-size:46px}
+.hero p{color:#bcc5ee;margin-bottom:16px;max-width:75%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card strong{display:block;font-size:30px;color:#8b7bff}.card small{color:var(--muted)}
+/* Rak sampul */
+.shelf{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.cover{flex:none;width:130px;height:185px;border-radius:10px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;background:hsl(var(--h) 45% 30%);font:600 17px/1.25 Georgia,serif;transition:transform .2s}
+.cover small{font:12px Inter,sans-serif}.cover:hover{transform:translateY(-5px)}
+.mini{width:38px;height:52px;border-radius:5px;background:hsl(var(--h) 45% 35%);display:grid;place-items:center;flex:none}
+/* Tombol & input */
+button{border:1px solid var(--line);background:#1a2238;color:var(--text);padding:8px 14px;border-radius:9px;cursor:pointer;font:inherit;transition:.2s}
+button:hover{filter:brightness(1.3);transform:translateY(-1px)}
+.primary{background:var(--grad);border:0;font-weight:600}.danger{color:#ff7b88}
+input,select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0d1322;color:var(--text);font:inherit}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1 1 100%}
+/* Tabel */
+.table{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+.book{display:flex;gap:10px;align-items:center}
+.badge{padding:3px 10px;border-radius:20px;font-size:12px;white-space:nowrap;background:#123a2e;color:#5ee2a8}
+.Dipinjam{background:#1d2a5c;color:#8fb4ff}.Terlambat{background:#4a1520;color:#ff6b7a}.Dikembalikan{background:#242b3d;color:#aab2c8}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+/* Modal & notifikasi */
+dialog{margin:auto;width:min(420px,92vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:22px}
+dialog::backdrop{background:#000a}
+label{display:block;margin-top:12px;color:var(--muted)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--grad);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:5}
+#toast.show{opacity:1}
+/* Tampilan HP: menu pindah ke bawah, tabel jadi kartu */
+@media(max-width:760px){
+ aside{inset:auto 0 0 0;width:auto;padding:6px;z-index:4;border-top:1px solid var(--line)}
+ .logo{display:none}nav{display:flex}
+ nav a{flex:1;flex-direction:column;align-items:center;gap:0;margin:0;padding:6px;font-size:11px}
+ main{margin:0;padding:16px 16px 90px}
+ .stats{grid-template-columns:1fr 1fr}
+ thead{display:none}tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+ td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 14px;text-align:right}
+ td::before{content:attr(data-label);color:var(--muted)}
+ #toast{bottom:80px}
+}
+/* Login */
+#login{display:none;min-height:100vh;place-items:center;padding:16px}
+#login form{width:min(360px,100%);padding:28px}
+#login .logo{display:block;margin-bottom:6px}
+#login .primary{width:100%;padding:11px}
+#salah{color:#ff7b88;min-height:21px;margin:8px 0}
+body.locked #login{display:grid}
+body.locked aside,body.locked main{display:none}
+nav button{display:flex;gap:12px;width:100%;padding:12px 14px;background:none;border-color:transparent}
+@media(max-width:760px){nav button{flex:1;flex-direction:column;align-items:center;gap:0;padding:6px;font-size:11px}}

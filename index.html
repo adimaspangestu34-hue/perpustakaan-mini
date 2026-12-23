@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookNest - Perpustakaan Mini</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+<!-- Halaman login -->
+<section id="login">
+  <form class="card">
+    <div class="logo">📖 Book<b>Nest</b></div>
+    <p>Masuk sebagai petugas perpustakaan</p>
+    <label>Username<input name="user" required autocomplete="username"></label>
+    <label>Password<input name="pass" type="password" required autocomplete="current-password"></label>
+    <p id="salah" role="alert"></p>
+    <button class="primary">Masuk</button>
+  </form>
+</section>
+<aside>
+  <div class="logo">📖 Book<b>Nest</b></div>
+  <nav>
+    <a href="#dashboard">🏠<span>Dashboard</span></a>
+    <a href="#buku">📚<span>Buku</span></a>
+    <a href="#peminjaman">🔁<span>Peminjaman</span></a>
+    <a href="#anggota">👥<span>Anggota</span></a>
+    <button data-aksi="logout">🚪<span>Keluar</span></button>
+  </nav>
+</aside>
+<main id="app"></main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<!-- Urutan penting: data, tampilan, lalu aksi -->
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
